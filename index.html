@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一起學 Git！活潑可愛版 🎀</title>
+  <style>
+    :root {
+      --bg: #fff7ff;
+      --card-bg: #ffffff;
+      --accent: #ff93b3;
+      --accent-soft: #ffe1ec;
+      --accent-strong: #ff5c93;
+      --text-main: #333333;
+      --text-sub: #666666;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ffe9f5, var(--bg));
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+          to right,
+          rgba(255, 147, 179, 0.16),
+          rgba(255, 209, 131, 0.16)
+        ),
+        rgba(255, 247, 255, 0.86);
+      border-bottom: 1px solid rgba(255, 147, 179, 0.2);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: radial-gradient(circle at 25% 20%, #fff, #ff93b3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      font-size: 22px;
+    }
+
+    .logo-text-title {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .nav-links button {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 12px;
+      background: rgba(255, 147, 179, 0.1);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background var(--transition-fast), transform 0.15s ease-out,
+        box-shadow 0.15s ease-out;
+      box-shadow: 0 4px 10px rgba(255, 147, 179, 0.18);
+    }
+
+    .nav-links button span.icon {
+      font-size: 14px;
+    }
+
+    .nav-links button:hover {
+      background: rgba(255, 147, 179, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(255, 147, 179, 0.28);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(90deg, #ff93b3, #ffd166);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      margin: 0 0 12px;
+      color: var(--text-sub);
+      font-size: 14px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed rgba(255, 147, 179, 0.4);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+        background 0.15s ease-out, border 0.15s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff93b3, #ffd166);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 147, 179, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 147, 179, 0.6);
+      color: var(--accent-strong);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 147, 179, 0.06);
+    }
+
+    .hero-illu {
+      position: relative;
+      padding: 14px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #fff, #ffe1ec);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(255, 147, 179, 0.42);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-card-title span.repo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 18px rgba(255, 147, 179, 0.35);
+    }
+
+    .branch-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 147, 179, 0.7);
+    }
+
+    .command-bubbles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .bubble {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    pre.hero-terminal {
+      margin: 0;
+      background: rgba(24, 24, 24, 0.94);
+      color: #f5f5f5;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 11px;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    pre.hero-terminal::before {
+      content: "cute-terminal ~ main";
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      font-size: 10px;
+      color: #bbbbbb;
+    }
+
+    pre.hero-terminal code {
+      display: block;
+      padding-top: 10px;
+      white-space: pre;
+    }
+
+    .floating-badge {
+      position: absolute;
+      right: 4px;
+      bottom: -6px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4ade80;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title-row h2 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-row h2 span.emoji {
+      font-size: 22px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 147, 179, 0.28);
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out,
+        border 0.2s ease-out;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at top right,
+        rgba(255, 147, 179, 0.24),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.08);
+      border-color: rgba(255, 147, 179, 0.7);
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title-main {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title-main .cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(24, 24, 24, 0.9);
+      color: #ffffff;
+      font-size: 12px;
+    }
+
+    .card-title-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .card-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      margin: 0 0 6px;
+    }
+
+    .card-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 6px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .card-list li {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      color: var(--accent-strong);
+      margin-top: 1px;
+    }
+
+    .code-block {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+        Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      white-space: pre;
+    }
+
+    .tip {
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .tip-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 147, 179, 0.1);
+      color: var(--accent-strong);
+    }
+
+    .download-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe1ec, #fff7d6);
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 40px rgba(255, 147, 179, 0.3);
+    }
+
+    .download-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .download-card p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .download-meta {
+      font-size: 11px;
+      margin-top: 6px;
+      color: var(--text-sub);
+    }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .download-side {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .download-side .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      margin-bottom: 6px;
+    }
+
+    .download-side .file-pill span.ext {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.92);
+      color: #ffffff;
+      font-size: 11px;
+    }
+
+    .footer-text {
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .footer-text span.heart {
+      color: #ff4b91;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-illu {
+        order: -1;
+      }
+
+      .download-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .download-side {
+        text-align: left;
+      }
+
+      header {
+        position: sticky;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-badge">🐣</div>
+        <div>
+          <div class="logo-text-title">Git 可愛學習小島</div>
+          <div class="logo-text-sub">從 0 到 PUSH 上雲端，一步一步來 ✨</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button data-scroll="#section-commands">
+          <span class="icon">📚</span> 指令卡片
+        </button>
+        <button data-scroll="#section-flow">
+          <span class="icon">🔗</span> 基本流程
+        </button>
+        <button data-scroll="#section-download">
+          <span class="icon">📦</span> 下載網頁
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span>🌸 新手友善</span> · <span>圖卡式記憶</span>
+        </div>
+        <h1 class="hero-title">
+          一起 <span class="highlight">ADD → COMMIT → PUSH</span>，<br />
+          把作品推到宇宙中 ⭐
+        </h1>
+        <p>
+          這個頁面用活潑可愛的方式，帶你認識 Git 的六個常見指令：
+          <strong>ADD、COMMIT、PUSH、PULL、REVERT、CHECKOUT、MERGE</strong>。
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">版本控制入門</span>
+          <span class="hero-tag">圖解指令流程</span>
+          <span class="hero-tag">HTML + CSS + JS 範例</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" data-scroll="#section-commands">
+            🚀 直接看指令卡片
+          </button>
+          <button class="btn-ghost" data-scroll="#section-download">
+            ⬇️ 下載這個教學網頁原始碼
+          </button>
+        </div>
+      </div>
+      <div class="hero-illu">
+        <div class="hero-card">
+          <div class="hero-card-title">
+            <span class="repo">
+              🌈 repo：<strong>cute-git-learning</strong>
+            </span>
+            <span class="branch-pill">branch：main</span>
+          </div>
+          <div class="command-bubbles">
+            <span class="bubble">git add .</span>
+            <span class="bubble">git commit -m "first commit"</span>
+            <span class="bubble">git push origin main</span>
+          </div>
+          <pre class="hero-terminal"><code>$ git status
+On branch <span style="color:#fbbf24;">main</span>
+nothing to commit, working tree clean ✅
+
+$ git push origin main
+✨ Your cute code is now on GitHub!</code></pre>
+          <div class="floating-badge">
+            <span class="dot"></span>
+            <span>Git 小雞：連線中… 🐥</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-flow">
+      <div class="section-title-row">
+        <h2><span class="emoji">🔗</span> Git 基本流程（簡化版）</h2>
+      </div>
+      <div class="section-sub">
+        一般情況下，你會依照這個順序操作：新增 / 修改檔案 →
+        <strong>ADD</strong> → <strong>COMMIT</strong> → <strong>PUSH</strong>。
+        想同步別人的更新就 <strong>PULL</strong>，改錯了就 <strong>REVERT</strong> 或
+        切分支重新 <strong>MERGE</strong>。
+      </div>
+      <div class="cards-grid" style="margin-top: 10px;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>1️⃣ 工作區 → 暫存區</span>
+                <span class="cmd">git add</span>
+              </div>
+              <div class="card-title-sub">先把檔案「放到待送區」</div>
+            </div>
+            <span class="card-badge">STEP 1</span>
+          </div>
+          <div class="card-body">
+            <p>新增或修改檔案後，先用 <code>git add</code> 把想提交的檔案加入暫存區。</p>
+            <div class="code-block">
+              <code>$ git add index.html
+$ git add .        # 加入所有改動</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>2️⃣ 暫存區 → 本地倉庫</span>
+                <span class="cmd">git commit</span>
+              </div>
+              <div class="card-title-sub">寫日記：這次改了什麼？</div>
+            </div>
+            <span class="card-badge">STEP 2</span>
+          </div>
+          <div class="card-body">
+            <p>用 <code>git commit</code> 把暫存區的改動「打包存檔」，並寫一段訊息說明。</p>
+            <div class="code-block">
+              <code>$ git commit -m "新增 Git 指令教學卡片"</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>3️⃣ 本地 → 遠端（GitHub）</span>
+                <span class="cmd">git push</span>
+              </div>
+              <div class="card-title-sub">把成果推上雲端分享</div>
+            </div>
+            <span class="card-badge">STEP 3</span>
+          </div>
+          <div class="card-body">
+            <p>用 <code>git push</code> 把本地的 commit 推到遠端倉庫。</p>
+            <div class="code-block">
+              <code>$ git push origin main</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>4️⃣ 拿別人的最新版本</span>
+                <span class="cmd">git pull</span>
+              </div>
+              <div class="card-title-sub">先更新，再開工 ✨</div>
+            </div>
+            <span class="card-badge">STEP 4</span>
+          </div>
+          <div class="card-body">
+            <p>想先拿到團隊最新程式碼，就用 <code>git pull</code>。</p>
+            <div class="code-block">
+              <code>$ git pull origin main</code>
+            </div>
+            <div class="tip">
+              <span class="tip-badge">小提醒</span>
+              <span>開始寫新功能前，先 pull 一次，比較不容易衝突～</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="section-commands">
+      <div class="section-title-row">
+        <h2><span class="emoji">📚</span> Git 指令卡片區</h2>
+      </div>
+      <div class="section-sub">
+        下列卡片簡單介紹本頁主角：
+        <strong>ADD、COMMIT、PUSH、PULL、REVERT、CHECKOUT、MERGE</strong>，每張都有「什麼時候用」＋「常見範例」。
+      </div>
+
+      <div class="cards-grid" style="margin-top: 10px;">
+        <!-- ADD -->
+        <article class="card" id="card-add">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>🧸 ADD：把檔案加入暫存區</span>
+                <span class="cmd">git add</span>
+              </div>
+              <div class="card-title-sub">「這些檔案等等要一起存檔唷！」</div>
+            </div>
+            <span class="card-badge">基礎必學</span>
+          </div>
+          <div class="card-body">
+            <p>
+              當你編輯了很多檔案，可以用 <code>git add</code> 選擇「哪一些」要放進下一次
+              commit。
+            </p>
+            <ul class="card-list">
+              <li>剛新增一個檔案，想要被 Git 管理</li>
+              <li>只想提交其中幾個檔案，不是全部</li>
+            </ul>
+            <div class="code-block">
+              <code># 加入單一檔案
+$ git add index.html
+
+# 加入多個檔案
+$ git add index.html style.css
+
+# 加入目前所有改動
+$ git add .</code>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMMIT -->
+        <article class="card" id="card-commit">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>📒 COMMIT：建立一個存檔紀錄</span>
+                <span class="cmd">git commit</span>
+              </div>
+              <div class="card-title-sub">像寫日記：今天做了什麼改動？</div>
+            </div>
+            <span class="card-badge">基礎必學</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>commit</code> 是 Git 中最重要的概念之一，每一次 commit
+              就是一個可回到的版本點。
+            </p>
+            <ul class="card-list">
+              <li>完成一個小功能、修好一個 bug 時就 commit 一次</li>
+              <li>commit 訊息要清楚，未來自己才看得懂</li>
+            </ul>
+            <div class="code-block">
+              <code># 一般寫法
+$ git commit -m "完成 Git 教學首頁排版"
+
+# 如果是修 bug
+$ git commit -m "修正 push 區塊的按鈕樣式"
+
+# 開啟編輯器撰寫較長說明
+$ git commit</code>
+            </div>
+          </div>
+        </article>
+
+        <!-- PUSH -->
+        <article class="card" id="card-push">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>🚀 PUSH：把本地改動推上遠端</span>
+                <span class="cmd">git push</span>
+              </div>
+              <div class="card-title-sub">讓別人也能看到你的最新成果！</div>
+            </div>
+            <span class="card-badge">常用操作</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>git push</code> 會把你在本地的 commit 推到遠端（例如 GitHub
+              的某個分支）。
+            </p>
+            <ul class="card-list">
+              <li>第一次 push 到 <code>main</code> 分支</li>
+              <li>功能做到一段落，想讓隊友同步看到</li>
+            </ul>
+            <div class="code-block">
+              <code># 推到 origin 這個遠端的 main 分支
+$ git push origin main
+
+# 如果是其他分支，例如 feature/ui
+$ git push origin feature/ui</code>
+            </div>
+          </div>
+        </article>
+
+        <!-- PULL -->
+        <article class="card" id="card-pull">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>📥 PULL：拉回遠端最新版本</span>
+                <span class="cmd">git pull</span>
+              </div>
+              <div class="card-title-sub">先更新再動工，避免白做工 😭</div>
+            </div>
+            <span class="card-badge">常用操作</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>git pull</code> 會做兩件事：先抓下遠端的 commit，再把它合併到你目前的分支。
+            </p>
+            <ul class="card-list">
+              <li>開始寫程式前，先 <code>git pull</code> 一次</li>
+              <li>隊友說：「我已經 push 囉！」，你就要 pull</li>
+            </ul>
+            <div class="code-block">
+              <code>$ git pull origin main
+
+# 某個功能分支
+$ git pull origin feature/api</code>
+            </div>
+          </div>
+        </article>
+
+        <!-- REVERT -->
+        <article class="card" id="card-revert">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>⏪ REVERT：產生一個「反向」的 commit</span>
+                <span class="cmd">git revert</span>
+              </div>
+              <div class="card-title-sub">改錯怎麼辦？就讓 Git 倒帶吧。</div>
+            </div>
+            <span class="card-badge">安全回復</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>git revert</code> 不會直接刪掉以前的 commit，而是新增一個
+              <em>反向 commit</em>，把指定 commit 的改動「抵銷」掉。
+            </p>
+            <ul class="card-list">
+              <li>不小心把 bug push 到遠端</li>
+              <li>想保留歷史紀錄，但功能要先暫時撤回</li>
+            </ul>
+            <div class="code-block">
+              <code># 針對某個 commit 做還原
+$ git log           # 先找到想還原的 commit id
+$ git revert 1a2b3c4d
+
+# 還原最近一次 commit
+$ git revert HEAD</code>
+            </div>
+            <div class="tip">
+              <span class="tip-badge">TIP</span>
+              <span>revert 是「新增一個反向 commit」，不是把歷史抹掉喔～</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CHECKOUT -->
+        <article class="card" id="card-checkout">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>🛤 CHECKOUT：切換分支 / 指定版本</span>
+                <span class="cmd">git checkout</span>
+              </div>
+              <div class="card-title-sub">「我要去另一條分支玩一下～」</div>
+            </div>
+            <span class="card-badge">版本切換</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>git checkout</code> 可以切換到某個分支，或暫時回到某個舊版本查看。
+            </p>
+            <ul class="card-list">
+              <li>切換到別的分支開發新功能</li>
+              <li>回到某個舊 commit 看當時的程式碼長怎樣</li>
+            </ul>
+            <div class="code-block">
+              <code># 切換分支
+$ git checkout main
+$ git checkout feature/ui
+
+# 回到某個舊 commit（只看，不建議在這裡改）
+$ git checkout 1a2b3c4d</code>
+            </div>
+            <div class="tip">
+              <span class="tip-badge">延伸</span>
+              <span>新版本 Git 也常用 <code>git switch</code> 來切換分支～</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- MERGE -->
+        <article class="card" id="card-merge">
+          <div class="card-header">
+            <div class="card-title">
+              <div class="card-title-main">
+                <span>🤝 MERGE：把兩條分支合在一起</span>
+                <span class="cmd">git merge</span>
+              </div>
+              <div class="card-title-sub">「來，把你的改動合進主線～」</div>
+            </div>
+            <span class="card-badge">團隊合作</span>
+          </div>
+          <div class="card-body">
+            <p>
+              <code>git merge</code> 用來把某個分支的改動「合併」到目前所在的分支。
+            </p>
+            <ul class="card-list">
+              <li>在 feature 分支完成新功能，想合回 main</li>
+              <li>修 bug 分支完成，要合回主線</li>
+            </ul>
+            <div class="code-block">
+              <code># 先切到 main
+$ git checkout main
+
+# 把 feature/ui 分支合併進來
+$ git merge feature/ui</code>
+            </div>
+            <div class="tip">
+              <span class="tip-badge">衝突？</span>
+              <span>如果兩邊同時改到同一段程式，就會出現「merge conflict」需要手動解。</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="section-download">
+      <div class="section-title-row">
+        <h2><span class="emoji">📦</span> 下載這個教學網頁的原始碼</h2>
+      </div>
+      <div class="section-sub">
+        想要直接修改、客製成自己的 Git 教學頁嗎？可以下載下方提供的
+        <strong>index.html</strong> 檔案，直接在瀏覽器打開或用 VS Code 編輯。
+      </div>
+
+      <div class="download-card">
+        <div>
+          <h3>💡 使用方式</h3>
+          <p>
+            下載後你可以做的事包括：改顏色、換字體、加上自己的教學內容，甚至把這個頁面放到
+            GitHub Pages 上變成線上教材。
+          </p>
+          <div class="download-meta">
+            建議放在一個資料夾裡，例如：
+            <code>cute-git-page/index.html</code>
+          </div>
+          <div class="download-actions">
+            <a id="download-link" class="btn-primary" href="#" download="index.html">
+              ⬇️ 下載 index.html
+            </a>
+            <button class="btn-ghost" data-scroll="#top">
+              👀 想看程式結構就直接往上滑
+            </button>
+          </div>
+        </div>
+        <div class="download-side">
+          <div class="file-pill">
+            <span>檔案名稱</span>
+            <span class="ext">index.html</span>
+          </div>
+          <div>語言：HTML + CSS + 一點點 JavaScript</div>
+          <div>適合：Git / 網頁入門教學、小作業展示</div>
+        </div>
+      </div>
+
+      <div class="footer-text">
+        made with <span class="heart">♥</span> for Git beginners —
+        每天一點點，版本控制就變成你的好朋友 🌟
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 捲動到指定區塊
+    document.querySelectorAll("[data-scroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.getAttribute("data-scroll"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 下載連結：將目前整個 HTML 轉成檔案下載
+    (function setupDownloadLink() {
+      try {
+        const link = document.getElementById("download-link");
+        if (!link) return;
+
+        // 這裡用 document.documentElement.outerHTML 把整個頁面內容打包
+        const fullHtml = "<!DOCTYPE html>" + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+      } catch (e) {
+        console.warn("下載連結產生失敗，但不影響頁面使用。", e);
+      }
+    })();
+  </script>
+</body>
+</html>
